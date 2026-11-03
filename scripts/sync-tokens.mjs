@@ -20,7 +20,8 @@ const hex = (n) => n.toString(16).padStart(2, "0").toUpperCase();
 const colors = {};
 for (const dir of readdirSync(catalog).filter((d) => d.endsWith(".colorset")).sort()) {
   const json = JSON.parse(readFileSync(join(catalog, dir, "Contents.json"), "utf8"));
-  // The app is dark-only: the first universal entry is the color.
+  // The app has one appearance (light, since the Nawa Sanga redesign): the
+  // first universal entry is the color.
   const c = json.colors?.find((e) => e.color?.components)?.color.components;
   if (!c) continue;
   colors[dir.replace(".colorset", "")] = `#${hex(byte(c.red))}${hex(byte(c.green))}${hex(byte(c.blue))}`;

@@ -8,92 +8,97 @@
 @theme inline {
   --color-ground: var(--ground);
   --color-pattern: var(--pattern);
-  --color-card: var(--card);
-  --color-gold: var(--gold);
+  --color-surface: var(--surface);
+  --color-deep: var(--deep);
+  --color-ink: var(--ink);
   --color-description: var(--description);
-  --color-fill: var(--fill);
-  --color-on-fill: var(--on-fill);
-  --color-progress: var(--progress);
-  /* Body copy: the app's gold at 78%, as its descriptions are set. */
-  --color-body: color-mix(in srgb, var(--gold) 78%, var(--ground));
-  --color-hit: #7fb069;
-  --color-miss: #a85a44;
+  --color-merah: var(--merah);
+  --color-merah-tua: var(--merah-tua);
+  --color-kuning: var(--kuning);
+  --color-gold-text: var(--gold-text);
+  --color-garis: var(--garis);
+  --color-pandan: var(--pandan);
+  --color-sangsih: var(--sangsih);
+  --color-kayu: var(--kayu);
 
   --font-display: var(--font-katibeh), ui-serif, Georgia, serif;
-  /* SF Pro on Apple devices, the platform's own UI face elsewhere. */
-  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  /* SF Pro Rounded on Apple devices (ui-rounded), the platform's UI face elsewhere. */
+  --font-text: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
 
   --radius-kotek: 14px;
+  --radius-card: 20px;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-padding-top: 5rem;
   }
 
   body {
     background-color: var(--ground);
-    color: var(--color-body);
+    color: var(--ink);
     font-family: var(--font-text);
     -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
-    outline: 2px solid var(--fill);
+    outline: 2px solid var(--kuning);
     outline-offset: 2px;
   }
 }
 
-/* The hero's two rows of motif, sliding like the app's background. */
-@keyframes marquee {
-  to {
-    transform: translateX(var(--period));
+/*
+ * Tactile, as `Tactile` draws it in the app: the face stands on a base of the
+ * same shape, `--depth` lower, and sinks onto it while pressed. A box-shadow
+ * with no blur is exactly that base.
+ */
+.tactile {
+  --depth: 3px;
+  box-shadow: 0 var(--depth) 0 var(--base, transparent);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out;
+}
+
+.tactile-press:active .tactile,
+.tactile.tactile-press:active {
+  transform: translateY(var(--depth));
+  box-shadow: 0 0 0 var(--base, transparent);
+}
+
+/* Selected: pressed and left pressed, level with its neighbours' edges. */
+.tactile.sunk {
+  transform: translateY(var(--depth));
+  box-shadow: none;
+}
+
+/* The gate silhouettes at each side of the ground, as PatternBackground draws them. */
+.gate-flank {
+  width: 208px;
+  height: 434px;
+  background: var(--pattern);
+  mask: url("/art/pura-gate.svg") center / contain no-repeat;
+  -webkit-mask: url("/art/pura-gate.svg") center / contain no-repeat;
+}
+
+/* Kipli's bubble types itself out; with Reduce Motion the line is simply there. */
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
 }
 
-.marquee {
-  animation: marquee var(--duration, 20s) linear infinite;
+.typewriter {
+  animation: type-in 1.4s steps(36, end) both;
 }
 
-/* Reduce Motion: the rows stand still, as they do in the app. */
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
+  .typewriter {
     animation: none;
   }
-}
 
-/*
- * Liquid Glass, approximated for the web: a blur and saturation of what's
- * behind, a faint luminous fill, and a specular edge. It is only a stand-in to
- * show where glass goes; on iOS the material is the system's (glassEffect).
- */
-.glass {
-  background: color-mix(in srgb, white 8%, transparent);
-  backdrop-filter: blur(14px) saturate(170%) brightness(1.08);
-  -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white 35%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, white 8%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, white 14%, transparent),
-    0 8px 24px rgb(0 0 0 / 0.28);
-  transition: transform 160ms ease;
-}
-
-.glass:active {
-  transform: scale(1.04);
-}
-
-/* The system frosts glass for these settings; so does the stand-in. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass {
-    background: color-mix(in srgb, var(--card) 92%, white);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  .tactile {
+    transition: none;
   }
-}
-
-/* Prominent glass: the same stand-in, tinted with the button fill at 60%. */
-.glass-gold {
-  background: color-mix(in srgb, var(--fill) 60%, transparent);
 }

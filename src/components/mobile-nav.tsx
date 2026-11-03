@@ -13,7 +13,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen(!open)}
-        className="flex h-11 items-center gap-2 rounded-kotek border border-gold/30 px-4 text-sm font-semibold text-gold"
+        className="tactile tactile-press flex h-11 items-center rounded-full border border-garis bg-surface px-5 text-sm font-semibold text-ink [--base:var(--garis)]"
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -21,7 +21,7 @@ export function MobileNav() {
         <nav
           id="mobile-nav"
           aria-label="Laras"
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-gold/10 bg-ground px-6 py-8"
+          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-garis/50 bg-ground px-6 py-8"
         >
           <NavLinks onNavigate={() => setOpen(false)} />
         </nav>

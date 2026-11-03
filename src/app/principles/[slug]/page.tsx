@@ -34,9 +34,9 @@ export default async function Principle({ params }: PageProps<"/principles/[slug
       <ol className="mt-6 max-w-3xl space-y-8">
         {p.guidelines.map((g, i) => (
           <li key={g.title} className="grid grid-cols-[2.5rem_1fr] gap-x-2">
-            <span className="font-display text-3xl leading-none text-gold/50">{i + 1}</span>
+            <span className="font-display text-4xl leading-none text-gold-text">{i + 1}</span>
             <div>
-              <h3 className="text-lg font-semibold text-gold">{g.title}</h3>
+              <h3 className="text-lg font-bold text-ink">{g.title}</h3>
               <p className="mt-2 leading-relaxed">{g.body}</p>
             </div>
           </li>
@@ -48,10 +48,10 @@ export default async function Principle({ params }: PageProps<"/principles/[slug
 
       <Link
         href={`/principles/${next.slug}/`}
-        className="mt-16 flex items-center justify-between rounded-kotek border border-gold/10 p-6 hover:border-gold/40"
+        className="tactile tactile-press mt-16 flex items-center justify-between rounded-card border border-garis bg-surface p-6 [--base:var(--garis)] [--depth:4px]"
       >
-        <span className="text-sm">Next principle</span>
-        <span className="font-display text-2xl tracking-wide text-gold uppercase">{next.title} →</span>
+        <span className="text-sm text-description">Next principle</span>
+        <span className="font-display text-3xl text-ink">{next.title} →</span>
       </Link>
     </article>
   );

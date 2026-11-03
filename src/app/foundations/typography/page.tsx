@@ -8,24 +8,24 @@ export default function Typography() {
   return (
     <>
       <PageHeader eyebrow="Foundations" title="Typography">
-        Two faces with two jobs. Katibeh is the voice: titles, headings and big numerals. SF Pro is the interface:
-        everything a player reads to operate the app.
+        Two faces with two jobs. Katibeh is the voice: titles, headings and big numerals. SF Pro Rounded is everything you
+        read and tap. Both are set in Ireng.
       </PageHeader>
 
       <SectionTitle>Typefaces</SectionTitle>
       <div className="mt-6 grid gap-5 lg:grid-cols-2">
         {faces.map((f) => (
-          <div key={f.name} className="rounded-kotek border border-gold/10 bg-card p-6">
-            <p className="text-gold" style={{ fontFamily: f.css, fontSize: 64, lineHeight: 1 }}>
+          <div key={f.name} className="rounded-card border border-garis/60 bg-surface p-6">
+            <p className="text-ink" style={{ fontFamily: f.css, fontSize: 64, lineHeight: 1 }}>
               Aa
             </p>
-            <h3 className="mt-4 text-xl font-semibold text-gold">{f.name}</h3>
-            <code className="text-sm text-gold/80">{f.swift}</code>
+            <h3 className="mt-4 text-xl font-bold text-ink">{f.name}</h3>
+            <code className="text-sm text-ink/70">{f.swift}</code>
             <p className="mt-3 leading-relaxed">{f.role}</p>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed">
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink/85">
               {f.notes.map((n) => (
                 <li key={n} className="flex gap-3">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold/60" />
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-garis" />
                   {n}
                 </li>
               ))}
@@ -36,26 +36,26 @@ export default function Typography() {
 
       <SectionTitle>Scale</SectionTitle>
       <p className="mt-3 max-w-3xl leading-relaxed">
-        Sizes are in points in the app and pixels here, written size/line height. The text styles follow Apple&apos;s
-        Dynamic Type sizes, which is where the design&apos;s Title 34/41 and Description 17/22 come from. The uses
-        column counts how many call sites set each size today.
+        Sizes are in points in the app and pixels here, written size/line height. Where a size plays one of the design
+        system&apos;s Hi-fi styles, it says which. The uses count is how many call sites set each size today.
       </p>
-      <div className="mt-6 divide-y divide-gold/10 rounded-kotek border border-gold/10">
+      <div className="mt-6 divide-y divide-garis/50 rounded-card border border-garis/60 bg-surface">
         {typeScale.map((t) => (
-          <div key={t.name} className="grid gap-3 p-5 md:grid-cols-[180px_1fr] md:items-center">
+          <div key={t.name} className="grid gap-3 p-5 md:grid-cols-[200px_1fr] md:items-center">
             <div className="text-sm">
-              <p className="font-semibold text-gold">{t.name}</p>
-              <p className="mt-1 font-mono text-xs">
-                {t.face === "display" ? "Katibeh" : "SF Pro"} {t.size}
+              <p className="font-bold text-ink">{t.name}</p>
+              {t.hifi && <p className="text-xs text-gold-text">{t.hifi}</p>}
+              <p className="mt-1 font-mono text-xs text-description">
+                {t.face === "display" ? "Katibeh" : "SF Pro Rounded"} {t.size}
                 {t.lineHeight ? `/${t.lineHeight}` : ""} · {t.weight}
                 {t.tracking ? ` · ${t.tracking} track` : ""}
               </p>
-              <p className="mt-1 font-mono text-xs text-gold/70">{t.swift}</p>
-              {t.uses && <p className="mt-1 text-xs">{t.uses} uses</p>}
+              <p className="mt-1 font-mono text-xs text-description">{t.swift}</p>
+              {t.uses && <p className="mt-1 text-xs text-description">{t.uses} uses</p>}
             </div>
             <div className="min-w-0">
               <p
-                className={`truncate text-gold ${t.uppercase ? "uppercase" : ""}`}
+                className={`truncate text-ink ${t.uppercase ? "uppercase" : ""}`}
                 style={{
                   fontFamily: t.face === "display" ? "var(--font-display)" : "var(--font-text)",
                   fontSize: t.size,
@@ -66,7 +66,7 @@ export default function Typography() {
               >
                 {t.sample}
               </p>
-              <p className="mt-1 text-sm">{t.role}</p>
+              <p className="mt-1 text-sm text-description">{t.role}</p>
             </div>
           </div>
         ))}
@@ -74,12 +74,13 @@ export default function Typography() {
 
       <SectionTitle>Rules</SectionTitle>
       <ul className="mt-6 max-w-3xl space-y-3 leading-relaxed">
-        <li><strong className="text-gold">Two styles carry most screens.</strong> Large Title (Katibeh 34/41) for the heading, Body (SF Pro 17/22) for the copy under it.</li>
-        <li><strong className="text-gold">Never below 11.</strong> Caption 2 is the smallest size iOS allows; Font.sans clamps anything smaller.</li>
-        <li><strong className="text-gold">Buttons are Black.</strong> Heavy, short and tracked 1.5, so an uppercase word doesn&apos;t set solid.</li>
-        <li><strong className="text-gold">Eyebrows are tracked 2.5.</strong> Uppercase SF at 12 semibold, above a group, never as a screen title.</li>
-        <li><strong className="text-gold">Titles are Katibeh, interface is SF.</strong> A back link or a step counter is interface, even inside the top bar.</li>
-        <li><strong className="text-gold">Symbols use symbol metrics.</strong> SF Symbols take Font.symbol, not a text size that happens to be nearby, so icons sit level with their labels.</li>
+        <li><strong className="text-ink">Headings are Ireng.</strong> Every title is Ireng, not the red. The November redesign&apos;s first pass made every heading orange as well as the main action, and nothing stood out.</li>
+        <li><strong className="text-ink">Sentence case.</strong> “Choose your gangsa”, “Next”. Only the confirm dialog&apos;s title is still uppercase and tracked.</li>
+        <li><strong className="text-ink">The primary label is Bold.</strong> Everything else is Semibold, so the one primary per screen is what reads as the way on. It was Black, uppercase and tracked on the brown design.</li>
+        <li><strong className="text-ink">Gold is never type.</strong> Kuning is about 1.8:1 on Putih. A gold label is Theme.goldText.</li>
+        <li><strong className="text-ink">Never below 11.</strong> Caption 2 is the smallest size iOS allows; Font.sans clamps anything smaller.</li>
+        <li><strong className="text-ink">Eyebrows are tracked 2.5.</strong> Uppercase SF Pro Rounded at 12 Semibold in DescriptionText, above a group, never as a screen title.</li>
+        <li><strong className="text-ink">Symbols use symbol metrics.</strong> SF Symbols take Font.symbol, not a text size that happens to be nearby, so icons sit level with their labels.</li>
       </ul>
     </>
   );

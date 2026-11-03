@@ -4,9 +4,9 @@ import { principles } from "./principles";
 export type NavGroup = { title: string; href: string; items: { title: string; href: string }[] };
 
 export const foundations = [
-  { slug: "colors", title: "Colors", summary: "The gold-on-brown palette, the two voices and the colors of a strike." },
-  { slug: "typography", title: "Typography", summary: "Katibeh for the voice, SF Pro for the interface, and the scale between them." },
-  { slug: "spacing", title: "Spacing", summary: "The steps the app has converged on, and the sizes every control respects." },
+  { slug: "colors", title: "Colors", summary: "Nawa Sanga: the four directions, the colors alongside them, the two voices and how a strike landed." },
+  { slug: "typography", title: "Typography", summary: "Katibeh for the voice, SF Pro Rounded for everything you read and tap, and the scale between them." },
+  { slug: "spacing", title: "Spacing", summary: "The 8-point grid, the three control sizes, the tactile edge and the 44-point target." },
 ];
 
 export const nav: NavGroup[] = [

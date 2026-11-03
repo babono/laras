@@ -22,19 +22,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
+  colorScheme: "light",
   themeColor: palette.ground,
 };
 
 const tokens = {
   "--ground": palette.ground,
   "--pattern": palette.pattern,
-  "--card": palette.card,
-  "--gold": palette.gold,
+  "--surface": palette.surface,
+  "--deep": palette.deep,
+  "--ink": palette.ink,
   "--description": palette.description,
-  "--fill": palette.fill,
-  "--on-fill": palette.onFill,
-  "--progress": palette.progress,
+  "--merah": palette.merah,
+  "--merah-tua": palette.merahTua,
+  "--kuning": palette.kuning,
+  "--gold-text": palette.goldText,
+  "--garis": palette.garis,
+  "--pandan": palette.pandan,
+  "--sangsih": palette.sangsih,
+  "--kayu": palette.kayu,
 } as CSSProperties;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,10 +49,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-kotek focus:bg-fill focus:px-4 focus:py-2 focus:text-on-fill"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-kotek focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
         >
           Skip to content
         </a>
+        {/* The app's ground: the split gate at each side, where the screen is wide enough to leave room. */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 hidden 2xl:block">
+          <div className="gate-flank absolute top-12 -left-[88px]" />
+          <div className="gate-flank absolute top-12 -right-[88px] -scale-x-100" />
+        </div>
         <SiteHeader />
         <div className="mx-auto flex w-full max-w-7xl gap-10 px-4 sm:px-6 lg:px-8">
           <Sidebar />

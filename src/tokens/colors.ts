@@ -5,7 +5,9 @@ import catalog from "./catalog.json";
  *
  * `asset` colors come from the iOS asset catalog via `npm run sync-tokens`,
  * so they can't drift from the app. `literal` colors are hex values written
- * in Theme.swift itself; they're copied here by hand and say so.
+ * in Theme.swift itself; they're copied here by hand and say so. `mixed`
+ * colors are two tokens blended in code (`Color.mix(with:by:)`, in a
+ * perceptual space); the hex shown is a close web approximation.
  */
 
 type Catalog = keyof typeof catalog.colors;
@@ -16,117 +18,132 @@ export type ColorToken = {
   /** How Swift code reaches it. */
   swift: string;
   /** Where the value lives in the app. */
-  source: "asset" | "literal" | "artwork";
+  source: "asset" | "literal" | "mixed" | "artwork";
+  /** The short job, under the name: "Primary action · polos". */
+  job: string;
   role: string;
-  /** Not referenced by any code yet. */
+  /** In the asset catalog, but no code reads it yet. */
   unused?: boolean;
-  /** In the design (Frame 240) but not built in the app yet. */
-  designed?: boolean;
 };
 
 const asset = (name: Catalog) => catalog.colors[name];
 
+/**
+ * Nawa Sanga: the Balinese directions of the gods, and the colours students
+ * already know from canang sari offerings. The four directions come first,
+ * then the colours that work alongside them.
+ */
+export const nawaSanga: (ColorToken & { direction: string })[] = [
+  { name: "Merah", hex: asset("Merah"), swift: "Theme.merah · Theme.primary", source: "asset", job: "Primary action · polos", direction: "Brahma, south", role: "Courage: the one thing to tap next. Also polos, the steady half on the beat." },
+  { name: "Kuning", hex: asset("Kuning"), swift: "Theme.kuning · Theme.gold", source: "asset", job: "Reward · focus · hit", direction: "Mahadewa, west", role: "Success: a hit, the beam, the selected card. A fill, a ring or a beam, never words." },
+  { name: "Ireng", hex: asset("Ireng"), swift: "Theme.ireng · Theme.cream", source: "asset", job: "Text · damp", direction: "Wisnu, north", role: "Calm, steady focus: every heading and all body text, the selected chip, and damp." },
+  { name: "Putih", hex: asset("Putih"), swift: "Theme.putih · Theme.ground", source: "asset", job: "Canvas", direction: "Iswara, east", role: "A fresh start every session: the ground every screen sits on." },
+];
+
 export const colorGroups: { title: string; intro: string; tokens: ColorToken[] }[] = [
   {
-    title: "Surface",
+    title: "Alongside",
     intro:
-      "One surface, not two. Every screen sits on the same warm brown ground with the carved pattern behind it. Cards are a step lighter than the ground, never darker.",
+      "Six more colors, each with one job. The two voices never swap, the green only ever says all good, and the two darker edges are what the tactile controls stand on.",
     tokens: [
-      { name: "Background", hex: asset("Background"), swift: "Theme.ground", source: "asset", role: "The ground. Every screen sits on this." },
-      { name: "PatternBackground", hex: asset("PatternBackground"), swift: "Theme.pattern", source: "asset", role: "The carved motif drawn over the ground, just off it." },
-      { name: "Card", hex: asset("Card"), swift: "Theme.deep", source: "asset", role: "Cards, panels, wells, the loading bar's track." },
+      { name: "Sangsih blue", hex: asset("SangsihBlue"), swift: "Theme.sangsihBlue", source: "asset", job: "Sangsih notes", role: "The partner part, never confused with polos." },
+      { name: "Pandan", hex: asset("Pandan"), swift: "Theme.pandan · Theme.ok", source: "asset", job: "Sensor on · switches", role: "Leaf green for all good: a switch that's on, a bilah that has been heard, a connected sensor." },
+      { name: "Kayu", hex: asset("Kayu"), swift: "Theme.kayu", source: "asset", job: "Bilah", role: "Warm wood, so the screen feels like the real gangsa: the bilah tile as it listens, and an almost-on-time strike." },
+      { name: "Merah tua", hex: asset("MerahTua"), swift: "Theme.merahTua · Theme.buttonBase", source: "asset", job: "Button base", role: "The tactile edge under the primary button. Also a miss, a wrong key and the plain-text Skip." },
+      { name: "Krem", hex: asset("Krem"), swift: "Theme.krem · Theme.deep", source: "asset", job: "Secondary surfaces", role: "Quiet buttons, a switcher's track, the stepper's circles, a bilah not heard yet." },
+      { name: "Garis", hex: asset("Garis"), swift: "Theme.garis · Theme.hairline", source: "asset", job: "Outlines", role: "The outline on secondary buttons and the edge under them; a switch that is off." },
     ],
   },
   {
-    title: "Text",
+    title: "Neutrals",
     intro:
-      "Gold on brown is the whole family. There is no light text: what used to be cream is the title gold, and supporting text is the description brown.",
+      "What isn't Nawa Sanga: white for what is raised off the ground, the beige the gate silhouettes are drawn in, and a cool grey for supporting text.",
     tokens: [
-      { name: "TitleText", hex: asset("TitleText"), swift: "Theme.gold · Theme.cream", source: "asset", role: "Titles, primary text, outlines and accents." },
-      { name: "DescriptionText", hex: asset("DescriptionText"), swift: "Theme.description · Theme.stone", source: "asset", role: "Descriptions, metadata, captions. Fails contrast on both surfaces; the design proposes #9D8273." },
-      { name: "Description (designed)", hex: "#9D8273", swift: "DescriptionText, proposed", source: "literal", role: "The design's replacement: 4.4:1 on the ground, up from 2.7:1.", designed: true },
-    ],
-  },
-  {
-    title: "Action",
-    intro:
-      "The filled button is the one place in the app where dark type sits on a light slab; the two colors are a pair and move together. The prominent glass button is the same gold, as a 60% tint on the glass; plain glass has no color of its own. The design proposes a warmer gold and a dark inactive slab, not built yet.",
-    tokens: [
-      { name: "Tertiary", hex: asset("Tertiary"), swift: "Theme.buttonFill", source: "asset", role: "The filled button's slab." },
-      { name: "LaunchBackground", hex: asset("LaunchBackground"), swift: "Theme.onButtonFill", source: "asset", role: "Type on the button fill. Only correct on Tertiary." },
-      { name: "Button fill (designed)", hex: "#FBD494", swift: "Tertiary, proposed", source: "literal", role: "The design's button gold, a touch warmer.", designed: true },
-      { name: "Inactive button (designed)", hex: "#1C1612", swift: "—", source: "literal", role: "The design's dark button slab. No component uses it yet.", designed: true },
-      { name: "LoadingBar", hex: asset("LoadingBar"), swift: "Theme.progress", source: "asset", role: "Progress: the splash's loading line." },
-    ],
-  },
-  {
-    title: "Instrument",
-    intro: "The gangsa on the splash and landing screens. The bilah are bronze; a struck key lights, and the one before it is damped.",
-    tokens: [
-      { name: "Bronze", hex: "#C9A876", swift: "Theme.bronze", source: "literal", role: "The bilah themselves." },
-      { name: "KeyHighlight", hex: asset("KeyHighlight"), swift: "Theme.keyHighlight", source: "asset", role: "A bilah as it is struck." },
-      { name: "KeyDampened", hex: asset("KeyDampened"), swift: "Theme.keyDampened", source: "asset", role: "A bilah the free hand has just stopped ringing." },
-      { name: "Pelawah", hex: "#7E4127", swift: "gangsa-table.svg · mallet.svg", source: "artwork", role: "The carved frame and the mallet." },
-      { name: "Rail", hex: "#8D3021", swift: "gangsa-table.svg", source: "artwork", role: "The red line the bilah rest on." },
+      { name: "Surface", hex: asset("Surface"), swift: "Theme.surface", source: "asset", job: "Raised", role: "White: a card, an outlined button, a field, Kipli's bubble, a dialog. Also the type on any filled button." },
+      { name: "PatternBackground", hex: asset("PatternBackground"), swift: "Theme.pattern", source: "asset", job: "Gate silhouettes", role: "The split gate at each side of the screen, flat, a step off the ground." },
+      { name: "DescriptionText", hex: asset("DescriptionText"), swift: "Theme.description · Theme.stone", source: "asset", job: "Supporting text", role: "Descriptions, metadata, captions, eyebrows and the step counter." },
+      { name: "Gold text", hex: "#8D7044", swift: "Theme.goldText", source: "mixed", job: "Gold as type", role: "Kuning deepened 45% toward Ireng until it reads. Kuning itself is about 1.8:1 on Putih." },
+      { name: "BrandRed", hex: asset("BrandRed"), swift: "Theme.brandRed", source: "asset", job: "Wordmark", role: "The logo's own red, kept apart from Merah: the wordmark is artwork.", unused: true },
     ],
   },
   {
     title: "The two halves",
     intro:
-      "Polos and sangsih keep their own color wherever they appear (the score, the picker cards, the mixer chips) so the interlock reads at a glance. The designed note tiles use a deeper pair; see Note tile.",
+      "Polos and sangsih keep their own color wherever they appear: the score, the picker cards, the Polos / Sangsih switch, the voice mixer. Polos is Merah, sangsih is Sangsih blue, both as solid tiles.",
     tokens: [
-      { name: "Polos", hex: "#5FA8D3", swift: "Theme.polosVoice", source: "literal", role: "The steady half, on the beat." },
-      { name: "Sangsih", hex: "#A97CD1", swift: "Theme.sangsihVoice", source: "literal", role: "The answering half, between the beats." },
+      { name: "Polos", hex: asset("Merah"), swift: "Theme.polosVoice", source: "asset", job: "Merah", role: "The steady half, on the beat." },
+      { name: "Sangsih", hex: asset("SangsihBlue"), swift: "Theme.sangsihVoice", source: "asset", job: "Sangsih blue", role: "The half that answers between the beats." },
     ],
   },
   {
-    title: "Play screen",
+    title: "Judgement",
     intro:
-      "The bilah on the play screen, as designed. Each state is a fill, a lighter ring and an inner strip; these are the fills. There are two verdicts, Great and Miss, shown as an aura of the key's color with the word inside. There is no separate wrong-key state for now.",
+      "How a strike landed, in the palette's own meanings: gold is reward, so a hit is gold; a miss and a wrong key are the deep red. Not Merah: with polos Merah, a red miss on a polos note would read as the note itself.",
     tokens: [
-      { name: "Great", hex: "#79EC90", swift: "ring #DEFEE5 · inner #4CC294", source: "literal", role: "A strike on time, on the right bilah.", designed: true },
-      { name: "Next", hex: "#EBB164", swift: "ring #FFE2B6 · inner #C2975A", source: "literal", role: "The bilah to strike next.", designed: true },
-      { name: "Miss", hex: "#8F303B", swift: "ring #B43D54 · inner #BD5267", source: "literal", role: "A note that was not struck in time.", designed: true },
-      { name: "Damped", hex: "#59482E", swift: "ring #2B211C · inner #7B5F39", source: "literal", role: "A bilah at rest, stopped ringing.", designed: true },
+      { name: "Hit", hex: asset("Kuning"), swift: "Theme.hit", source: "asset", job: "Kuning", role: "Perfect. Good is the same gold at 80%." },
+      { name: "Almost", hex: asset("Kayu"), swift: "Theme.upcoming", source: "asset", job: "Kayu", role: "Early or late enough to say so: gold with the light gone out of it." },
+      { name: "Miss", hex: asset("MerahTua"), swift: "Theme.miss · Theme.wrong", source: "asset", job: "Merah tua", role: "A note not struck, or the wrong bilah. Also a locked kotekan's “Needs 10 keys”." },
     ],
   },
   {
-    title: "Judgement (current)",
-    intro:
-      "What the app colors a strike with today. Warmed towards the palette, but kept clearly green, red and amber to read at a glance mid-stroke. The play-screen states above replace these when they are built, and Wrong goes.",
+    title: "Status",
+    intro: "Whether the strike controller is with us, on the sensor chip and the status dots.",
     tokens: [
-      { name: "Hit", hex: "#7FB069", swift: "Theme.hit", source: "literal", role: "A correct strike." },
-      { name: "Miss", hex: "#A85A44", swift: "Theme.miss", source: "literal", role: "A missed note. Also destructive actions." },
-      { name: "Wrong", hex: "#D9A441", swift: "Theme.wrong", source: "literal", role: "The wrong bilah." },
+      { name: "OK", hex: asset("Pandan"), swift: "Theme.ok", source: "asset", job: "Pandan", role: "Connected, checked, all good." },
+      { name: "Pending", hex: asset("Kuning"), swift: "Theme.pending", source: "asset", job: "Kuning", role: "Still on its way: looking for sensors, connecting." },
+      { name: "Destructive", hex: asset("MerahTua"), swift: "Theme.destructive", source: "asset", job: "Merah tua", role: "Something the player has to do something about: sensors changed, check them." },
+    ],
+  },
+  {
+    title: "Instrument",
+    intro:
+      "The gangsa the app draws. Its bilah are gold, as the designer's gangsa draws them; a struck key lights, and the one the free hand stops goes dull.",
+    tokens: [
+      { name: "Bilah", hex: asset("Kuning"), swift: "Theme.bilah", source: "asset", job: "Kuning", role: "The bilah on the drawn gangsa, and the key-count preview." },
+      { name: "KeyHighlight", hex: asset("KeyHighlight"), swift: "Theme.keyHighlight", source: "asset", job: "Struck", role: "A bilah as it is struck, on the landing screen's gangsa." },
+      { name: "KeyDampened", hex: asset("KeyDampened"), swift: "Theme.keyDampened", source: "asset", job: "Damped", role: "A bilah the free hand has just stopped ringing." },
+      { name: "Bronze", hex: "#C9A876", swift: "Theme.bronze", source: "literal", job: "Wells", role: "The faint wells behind a sensor row, at 8–20%." },
     ],
   },
   {
     title: "Colotomic",
-    intro: "Gong, kempur and kajar frame the cycle rather than carry a part, so they belong to the ground: one quiet warm family underneath the voices.",
+    intro: "Gong, kempur and kajar frame the cycle rather than carry a part, so they belong to the ground: one warm family, quiet underneath the voices. Dark bronze, because on paper a cream gong vanished.",
     tokens: [
-      { name: "Gong", hex: "#F0DDA8", swift: "Theme.gong", source: "literal", role: "The gong at the end of each cycle." },
-      { name: "Kempur", hex: "#D9A441", swift: "Theme.kempur", source: "literal", role: "The kempur's mid-cycle stroke." },
-      { name: "Kajar", hex: "#A89478", swift: "Theme.kajar", source: "literal", role: "The kajar's steady pulse." },
-    ],
-  },
-  {
-    title: "In the catalog, not in use",
-    intro: "Defined in the asset catalog but not read by any code yet. Use them or remove them before they become a second, unofficial palette.",
-    tokens: [
-      { name: "Text", hex: asset("Text"), swift: "—", source: "asset", role: "A light text color.", unused: true },
-      { name: "Subtle", hex: asset("Subtle"), swift: "—", source: "asset", role: "A light supporting color.", unused: true },
+      { name: "Gong", hex: "#7B5F39", swift: "Theme.gong", source: "literal", job: "End of cycle", role: "The gong at the end of each cycle." },
+      { name: "Kempur", hex: "#D9A441", swift: "Theme.kempur", source: "literal", job: "Mid-cycle", role: "The kempur's mid-cycle stroke." },
+      { name: "Kajar", hex: "#A89478", swift: "Theme.kajar", source: "literal", job: "Pulse", role: "The kajar's steady pulse." },
     ],
   },
 ];
 
+/** Blends the app makes in code, shown on the component pages. */
+export const mixed = {
+  goldText: "#8D7044",
+  /** A selected gangsa card's photo band: Kuning 72% toward white. */
+  goldWash: "#FDEBCE",
+  /** The edge under a selected card: Kuning 12% toward Merah tua. */
+  goldBase: "#ECA430",
+  /** The edge under a heard bilah: Pandan 55% toward Ireng. */
+  doneBase: "#2A574D",
+  /** A disabled primary: Merah and Merah tua washed 60% into Putih. */
+  disabledFill: "#F8B6A3",
+  disabledBase: "#E0AA9B",
+};
+
 /** The tokens the site itself is painted with. */
 export const palette = {
-  ground: asset("Background"),
+  ground: asset("Putih"),
   pattern: asset("PatternBackground"),
-  card: asset("Card"),
-  gold: asset("TitleText"),
+  surface: asset("Surface"),
+  deep: asset("Krem"),
+  ink: asset("Ireng"),
   description: asset("DescriptionText"),
-  fill: asset("Tertiary"),
-  onFill: asset("LaunchBackground"),
-  progress: asset("LoadingBar"),
+  merah: asset("Merah"),
+  merahTua: asset("MerahTua"),
+  kuning: asset("Kuning"),
+  goldText: mixed.goldText,
+  garis: asset("Garis"),
+  pandan: asset("Pandan"),
+  sangsih: asset("SangsihBlue"),
+  kayu: asset("Kayu"),
 };

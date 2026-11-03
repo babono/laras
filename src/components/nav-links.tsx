@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/content/nav";
 
-/** The section tree, shared by the sidebar and the mobile menu. */
+/** The section tree, shared by the sidebar and the mobile menu. Gold marks where you are: gold is "this is selected". */
 export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
   return (
@@ -14,11 +14,11 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href={group.href}
             onClick={onNavigate}
-            className="text-xs font-semibold tracking-[0.18em] text-gold uppercase hover:underline"
+            className="text-xs font-bold tracking-[0.18em] text-description uppercase hover:text-ink"
           >
             {group.title}
           </Link>
-          <ul className="mt-3 space-y-0.5 border-l border-gold/15">
+          <ul className="mt-3 space-y-0.5 border-l-2 border-garis/50">
             {group.items.map((item) => {
               const active = path === item.href;
               return (
@@ -27,8 +27,8 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`-ml-px block border-l py-1.5 pl-4 text-sm ${
-                      active ? "border-gold text-gold" : "border-transparent hover:border-gold/40 hover:text-gold"
+                    className={`-ml-0.5 block border-l-2 py-1.5 pl-4 text-sm ${
+                      active ? "border-kuning font-semibold text-ink" : "border-transparent text-ink/75 hover:border-garis hover:text-ink"
                     }`}
                   >
                     {item.title}

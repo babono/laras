@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { DoDont } from "@/components/do-dont";
 import { PageHeader, SectionTitle } from "@/components/page-header";
 import { Preview } from "@/components/previews";
-import { StatusBadge } from "@/components/status-badge";
 import { components } from "@/content/components";
 
 export const dynamicParams = false;
@@ -29,27 +28,21 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         {c.summary}
       </PageHeader>
       <p className="mt-4 text-sm">
-        {c.status === "designed" ? (
-          <StatusBadge />
-        ) : (
-          <>
-            <code className="text-gold">{c.swift}</code> in <code className="text-gold/80">Kotek/{c.file}</code>
-          </>
-        )}
+        <code className="font-semibold text-ink">{c.swift}</code> in <code className="text-description">Kotek/{c.file}</code>
       </p>
 
       <SectionTitle>Preview</SectionTitle>
       <div className="mt-6 space-y-4">
         {c.variants.map((v) => (
-          <figure key={v.id} className="overflow-hidden rounded-kotek border border-gold/10">
+          <figure key={v.id} className="overflow-hidden rounded-card border border-garis/60">
             {/* Wider-than-phone previews (the landscape top bar) scroll here rather than squash. */}
             <div className="overflow-x-auto bg-ground">
-              <div className="flex min-h-40 w-max min-w-full items-center justify-center p-8">
+              <div className="flex min-h-44 w-max min-w-full items-center justify-center p-8">
                 <Preview id={`${c.slug}/${v.id}`} />
               </div>
             </div>
-            <figcaption className="border-t border-gold/10 bg-card px-5 py-3 text-sm">
-              <span className="font-semibold text-gold">{v.label}</span>
+            <figcaption className="border-t border-garis/50 bg-surface px-5 py-3 text-sm text-ink/80">
+              <span className="font-bold text-ink">{v.label}</span>
               {v.note && <span> · {v.note}</span>}
             </figcaption>
           </figure>
@@ -57,10 +50,10 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       </div>
 
       <SectionTitle>Specs</SectionTitle>
-      <dl className="mt-6 divide-y divide-gold/10 rounded-kotek border border-gold/10">
+      <dl className="mt-6 divide-y divide-garis/50 rounded-card border border-garis/60 bg-surface">
         {c.specs.map(([k, v]) => (
           <div key={k} className="grid gap-1 px-5 py-3 sm:grid-cols-[200px_1fr]">
-            <dt className="text-sm font-semibold text-gold">{k}</dt>
+            <dt className="text-sm font-bold text-ink">{k}</dt>
             <dd className="text-sm leading-relaxed">{v}</dd>
           </div>
         ))}
@@ -72,13 +65,8 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
           <ol className="mt-6 max-w-3xl space-y-7">
             {c.guidance.map((g) => (
               <li key={g.title}>
-                <h3 className="text-lg font-semibold text-gold">{g.title}</h3>
+                <h3 className="text-lg font-bold text-ink">{g.title}</h3>
                 <p className="mt-2 leading-relaxed">{g.body}</p>
-                {g.source && (
-                  <a href={g.source.href} className="mt-2 inline-block text-sm text-gold underline-offset-2 hover:underline">
-                    {g.source.label} ↗
-                  </a>
-                )}
               </li>
             ))}
           </ol>

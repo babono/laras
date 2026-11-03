@@ -16,7 +16,7 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
           // Clipboard blocked (insecure origin, permissions): the value is on screen anyway.
         }
       }}
-      className="font-mono text-sm text-gold hover:underline"
+      className="font-mono text-sm text-ink hover:underline"
       aria-label={`Copy ${label ?? value}`}
     >
       {copied ? "Copied" : value}
