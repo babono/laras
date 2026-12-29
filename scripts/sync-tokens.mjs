@@ -2,7 +2,7 @@
 // src/tokens/catalog.json, so Laras documents the colors the app actually
 // ships rather than a copy someone typed in and forgot to update.
 //
-//   GOMELAN=~/Dev/gomelan npm run sync-tokens
+//   KOTEK_IOS=~/Dev/kotek-ios npm run sync-tokens
 //
 // The asset catalog is the source of truth (Theme.swift reads it by name), so
 // this is one-way: change a color in Xcode, then sync here.
@@ -10,7 +10,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const repo = (process.env.GOMELAN ?? join(homedir(), "Dev/gomelan")).replace(/^~/, homedir());
+const repo = (process.env.KOTEK_IOS ?? join(homedir(), "Dev/kotek-ios")).replace(/^~/, homedir());
 const catalog = join(repo, "Kotek/Resources/Assets.xcassets");
 
 // Components are "0xNN" hex bytes or 0–1 floats, depending on how Xcode saved them.

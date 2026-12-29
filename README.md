@@ -20,7 +20,7 @@ host can serve it. There is no server.
 
 ## Where the values come from
 
-The iOS app (`babono/gomelan`) is the source of truth.
+The iOS app (`babono/kotek-ios`) is the source of truth.
 
 | What | Source in the app | Here |
 |---|---|---|
@@ -34,7 +34,7 @@ The iOS app (`babono/gomelan`) is the source of truth.
 After a color changes in Xcode:
 
 ```sh
-GOMELAN=~/Dev/gomelan npm run sync-tokens   # defaults to ~/Dev/gomelan
+KOTEK_IOS=~/Dev/kotek-ios npm run sync-tokens   # defaults to ~/Dev/kotek-ios
 ```
 
 The site paints itself from the same tokens (`layout.tsx` sets the CSS variables from
